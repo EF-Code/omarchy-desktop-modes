@@ -1,12 +1,12 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import qs.Commons
-import qs.Ui
+import qs.Commons as Commons
+import qs.Ui as Ui
 
-BarWidget {
+Ui.BarWidget {
   id: root
-  moduleName: "io.github.ef-code.desktop-modes"
+  moduleName: "io.github.ef-code.omarchy-desktop-modes"
 
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
@@ -29,8 +29,8 @@ BarWidget {
   function requestRestore() { if (panelLoader.item) panelLoader.item.requestRestore() }
   function restore() { root.requestRestore() }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
@@ -58,7 +58,7 @@ BarWidget {
     function restore() { root.broadcast("requestRestore") }
   }
 
-  BarIconButton {
+  Ui.BarIconButton {
     id: button
     anchors.fill: parent
     bar: root.bar

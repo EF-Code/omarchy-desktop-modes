@@ -1,14 +1,13 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import qs.Commons
-import qs.Ui
-
+import qs.Commons as Commons
+import qs.Ui as Ui
 Rectangle {
   id: root
 
   property var baseProfile: ({ settings: {} })
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   signal saveRequested(string payload)
   signal cancelled()
 
@@ -22,8 +21,8 @@ Rectangle {
     descriptionField.text = String(baseProfile.description || "")
   }
 
-  implicitHeight: content.implicitHeight + Style.space(24)
-  radius: Style.cornerRadius
+  implicitHeight: content.implicitHeight + Commons.Style.space(24)
+  radius: Commons.Style.cornerRadius
   color: Qt.alpha(root.foreground, 0.055)
   border.width: 1
   border.color: Qt.alpha(root.foreground, 0.24)
@@ -31,22 +30,24 @@ Rectangle {
   ColumnLayout {
     id: content
     anchors.fill: parent
-    anchors.margins: Style.space(12)
-    spacing: Style.space(8)
+    anchors.margins: Commons.Style.space(12)
+    spacing: Commons.Style.space(8)
 
     Text {
+      textFormat: Text.PlainText
       text: root.baseProfile.source === "custom" ? "Edit custom mode" : "Make this mode yours"
       color: root.foreground
-      font.family: Style.font.family
-      font.pixelSize: Style.font.subtitle
+      font.family: Commons.Style.font.family
+      font.pixelSize: Commons.Style.font.subtitle
       font.bold: true
     }
     Text {
+      textFormat: Text.PlainText
       Layout.fillWidth: true
       text: "Start with these safe, allowlisted settings. You can fine-tune the JSON later."
       color: Qt.alpha(root.foreground, 0.7)
-      font.family: Style.font.family
-      font.pixelSize: Style.font.caption
+      font.family: Commons.Style.font.family
+      font.pixelSize: Commons.Style.font.caption
       wrapMode: Text.WordWrap
     }
     TextField {
@@ -63,8 +64,8 @@ Rectangle {
     }
     RowLayout {
       Layout.fillWidth: true
-      Button { text: "Cancel"; focusable: true; onClicked: root.cancelled() }
-      Button {
+      Ui.Button { text: "Cancel"; focusable: true; onClicked: root.cancelled() }
+      Ui.Button {
         Layout.fillWidth: true
         text: "Save custom mode"
         focusable: true
