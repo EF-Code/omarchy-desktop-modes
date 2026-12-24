@@ -3,14 +3,14 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import qs.Commons
-import qs.Ui
+import qs.Commons as Commons
+import qs.Ui as Ui
 import "DesktopModesModel.js" as Model
 import "components"
 
-Panel {
+Ui.Panel {
   id: root
-  moduleName: "io.github.ef-code.desktop-modes"
+  moduleName: "io.github.ef-code.omarchy-desktop-modes"
   manageIpc: false
 
   property var anchorItem: null
@@ -33,7 +33,7 @@ Panel {
   readonly property var selectedProfile: profiles.length > 0 && selectedIndex >= 0 && selectedIndex < profiles.length ? profiles[selectedIndex] : null
   readonly property bool hasActionablePlan: Model.hasActionableChanges(selectedPlan)
   readonly property bool hasBaseline: backendStatus.baselineCaptured === true
-  readonly property bool hasPendingConflicts: backendStatus.conflicts && backendStatus.conflicts.length > 0
+  readonly property bool hasPendingConflicts: !!backendStatus.conflicts && backendStatus.conflicts.length > 0
   readonly property string barGlyph: "󰌵"
   readonly property bool barActive: !!backendStatus.activeProfile || !!backendStatus.preview || hasPendingConflicts
   readonly property string barTooltip: Model.barState(backendStatus).label
@@ -266,17 +266,17 @@ Panel {
     }
   }
 
-  KeyboardPanel {
+  Ui.KeyboardPanel {
     id: panel
     anchorItem: root.anchorItem
     owner: root.hostWidget || root
     bar: root.bar
     open: root.opened
     focusTarget: keyCatcher
-    contentWidth: panel.fittedContentWidth(Style.space(440))
-    contentHeight: panel.fittedContentHeight(contentFlick.contentHeight, Style.space(720))
+    contentWidth: panel.fittedContentWidth(Commons.Style.space(440))
+    contentHeight: panel.fittedContentHeight(contentFlick.contentHeight, Commons.Style.space(720))
 
-    PanelKeyCatcher {
+    Ui.PanelKeyCatcher {
       id: keyCatcher
       anchors.fill: parent
       onMoveRequested: function(dx, dy) {
@@ -309,32 +309,35 @@ Panel {
         ColumnLayout {
           id: contentColumn
           width: contentFlick.width
-          spacing: Style.space(10)
+          spacing: Commons.Style.space(10)
 
           RowLayout {
             Layout.fillWidth: true
             Text {
+              textFormat: Text.PlainText
               Layout.fillWidth: true
               text: "DESKTOP MODES"
               color: root.barForeground
-              font.family: root.bar ? root.bar.fontFamily : Style.font.family
-              font.pixelSize: Style.font.title
+              font.family: root.bar ? root.bar.fontFamily : Commons.Style.font.family
+              font.pixelSize: Commons.Style.font.title
               font.bold: true
             }
             Text {
+              textFormat: Text.PlainText
               text: root.backendStatus.preview ? "PREVIEWING" : (root.backendStatus.activeProfile ? "ACTIVE" : "ORIGINAL")
-              color: root.backendStatus.conflicts && root.backendStatus.conflicts.length > 0 ? Color.urgent : root.barForeground
-              font.family: Style.font.family
-              font.pixelSize: Style.font.caption
+              color: root.backendStatus.conflicts && root.backendStatus.conflicts.length > 0 ? Commons.Color.urgent : root.barForeground
+              font.family: Commons.Style.font.family
+              font.pixelSize: Commons.Style.font.caption
             }
           }
 
           Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: "Switch how Omarchy feels. Try every change before you keep it."
             color: Qt.alpha(root.barForeground, 0.78)
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption
+            font.family: Commons.Style.font.family
+            font.pixelSize: Commons.Style.font.caption
             wrapMode: Text.WordWrap
           }
 
@@ -348,7 +351,7 @@ Panel {
 
           Flow {
             Layout.fillWidth: true
-            spacing: Style.space(8)
+            spacing: Commons.Style.space(8)
             Repeater {
               model: root.profiles
               ProfileCard {
@@ -364,60 +367,64 @@ Panel {
           }
 
           Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: root.selectedProfile ? String(root.selectedProfile.name || "Profile") : "Choose a profile"
             color: root.barForeground
-            font.family: Style.font.family
-            font.pixelSize: Style.font.subtitle
+            font.family: Commons.Style.font.family
+            font.pixelSize: Commons.Style.font.subtitle
             font.bold: true
           }
 
           Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
-            visible: root.selectedProfile && root.selectedProfile.source === "custom"
+            visible: !!root.selectedProfile && root.selectedProfile.source === "custom"
             text: "CUSTOM MODE"
-            color: Color.accent
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption
+            color: Commons.Color.accent
+            font.family: Commons.Style.font.family
+            font.pixelSize: Commons.Style.font.caption
             font.bold: true
           }
 
           Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: root.selectedProfile ? String(root.selectedProfile.description || "") : "Profiles affect only listed settings."
             color: Qt.alpha(root.barForeground, 0.75)
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption
+            font.family: Commons.Style.font.family
+            font.pixelSize: Commons.Style.font.caption
             wrapMode: Text.WordWrap
           }
 
           RowLayout {
             Layout.fillWidth: true
-            spacing: Style.space(6)
+            spacing: Commons.Style.space(6)
             visible: !root.backendStatus.preview
             Text {
+              textFormat: Text.PlainText
               text: "TRY FOR"
               color: Qt.alpha(root.barForeground, 0.58)
-              font.family: Style.font.family
-              font.pixelSize: Style.font.caption
+              font.family: Commons.Style.font.family
+              font.pixelSize: Commons.Style.font.caption
               font.bold: true
             }
-            Button { text: "30s"; selected: root.previewSeconds === 30; focusable: true; onClicked: root.previewSeconds = 30 }
-            Button { text: "5m"; selected: root.previewSeconds === 300; focusable: true; onClicked: root.previewSeconds = 300 }
-            Button { text: "25m focus"; selected: root.previewSeconds === 1500; focusable: true; onClicked: root.previewSeconds = 1500 }
+            Ui.Button { text: "30s"; selected: root.previewSeconds === 30; focusable: true; onClicked: root.previewSeconds = 30 }
+            Ui.Button { text: "5m"; selected: root.previewSeconds === 300; focusable: true; onClicked: root.previewSeconds = 300 }
+            Ui.Button { text: "25m focus"; selected: root.previewSeconds === 1500; focusable: true; onClicked: root.previewSeconds = 1500 }
           }
 
           RowLayout {
             Layout.fillWidth: true
-            spacing: Style.space(8)
-            Button {
+            spacing: Commons.Style.space(8)
+            Ui.Button {
               Layout.fillWidth: true
               text: root.previewSeconds === 30 ? "Try for 30 seconds" : (root.previewSeconds === 300 ? "Try for 5 minutes" : "Start 25-minute session")
               enabled: root.hasActionablePlan && !root.loading && !root.backendStatus.preview && !root.hasPendingConflicts
               focusable: true
               onClicked: root.previewSelected()
             }
-            Button {
+            Ui.Button {
               Layout.fillWidth: true
               text: "Use this mode"
               enabled: root.hasActionablePlan && !root.loading && !root.backendStatus.preview && !root.hasPendingConflicts
@@ -429,13 +436,13 @@ Panel {
           RowLayout {
             Layout.fillWidth: true
             visible: !!root.backendStatus.preview
-            Button { Layout.fillWidth: true; text: "Keep"; enabled: !root.loading; focusable: true; onClicked: root.keepPreview() }
-            Button { Layout.fillWidth: true; text: "Revert now"; enabled: !root.loading; focusable: true; onClicked: root.cancelPreview() }
+            Ui.Button { Layout.fillWidth: true; text: "Keep"; enabled: !root.loading; focusable: true; onClicked: root.keepPreview() }
+            Ui.Button { Layout.fillWidth: true; text: "Revert now"; enabled: !root.loading; focusable: true; onClicked: root.cancelPreview() }
           }
 
           ColumnLayout {
             Layout.fillWidth: true
-            spacing: Style.space(2)
+            spacing: Commons.Style.space(2)
             Repeater {
               model: Model.normalizedChanges(root.selectedPlan)
               ChangeRow {
@@ -447,7 +454,7 @@ Panel {
             }
           }
 
-          Button {
+          Ui.Button {
             Layout.fillWidth: true
             text: root.selectedProfile && root.selectedProfile.source === "custom" ? "Edit this mode" : "Make this mode yours"
             iconText: "󰏫"
@@ -465,9 +472,9 @@ Panel {
             onCancelled: root.editingProfile = false
           }
 
-          Button {
+          Ui.Button {
             Layout.fillWidth: true
-            visible: root.selectedProfile && root.selectedProfile.source === "custom"
+            visible: !!root.selectedProfile && root.selectedProfile.source === "custom"
             text: "Delete custom mode"
             enabled: !root.loading && String(root.backendStatus.activeProfile || "") !== String(root.selectedProfile ? root.selectedProfile.id : "")
             focusable: true
@@ -476,7 +483,7 @@ Panel {
 
           ColumnLayout {
             Layout.fillWidth: true
-            spacing: Style.space(8)
+            spacing: Commons.Style.space(8)
             visible: root.hasPendingConflicts
 
             Repeater {
@@ -493,7 +500,7 @@ Panel {
             }
           }
 
-          Button {
+          Ui.Button {
             Layout.fillWidth: true
             text: "Return to Original"
             enabled: root.hasBaseline && !root.loading && !root.backendStatus.preview && !root.hasPendingConflicts
@@ -502,11 +509,12 @@ Panel {
           }
 
           Text {
+            textFormat: Text.PlainText
             Layout.fillWidth: true
             text: "GTK changes affect applications that honor the schema. Monitor scaling and screen-reader support are not managed here."
             color: Qt.alpha(root.barForeground, 0.58)
-            font.family: Style.font.family
-            font.pixelSize: Style.font.caption
+            font.family: Commons.Style.font.family
+            font.pixelSize: Commons.Style.font.caption
             wrapMode: Text.WordWrap
           }
 

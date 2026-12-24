@@ -68,7 +68,7 @@ Item {
   }
 
   IpcHandler {
-    target: "io.github.ef-code.desktop-modes.service"
+    target: "io.github.ef-code.omarchy-desktop-modes.service"
     function recover() { root.run(["recover"], "recover") }
     function refresh() { root.run(["status"], "status") }
   }

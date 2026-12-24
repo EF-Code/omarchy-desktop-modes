@@ -34,18 +34,44 @@ before enabling it.
 
 ```sh
 omarchy plugin add https://github.com/EF-Code/omarchy-desktop-modes.git --enable
-omarchy bar move io.github.ef-code.desktop-modes --section right
+omarchy bar move io.github.ef-code.omarchy-desktop-modes --section right
 ```
 
 Open the Desktop Modes icon, select a mode, review the plan, and choose **Try** or
 **Use this mode**. A trial has explicit **Keep** and **Revert now** actions.
-The first preview or apply captures the original value for each setting Access
+The first preview or apply captures the original value for each setting Desktop Modes
 actually manages. Later profile switches add only their newly managed settings
 to that baseline. Restore leaves settings Desktop Modes never changed alone, restores
 safe entries even when another entry has external drift, and keeps conflicts
 pending until you resolve them. The panel presents **Keep external** and
 **Restore original** for each conflict. While a preview or conflict is pending,
 new profile mutations are blocked.
+
+### Upgrading from the retired marketplace ID
+
+Version 1.0.1 uses `io.github.ef-code.omarchy-desktop-modes` because the
+marketplace retired the previous ID, `io.github.ef-code.desktop-modes`. The
+new ID is a separate plugin installation, not an in-place marketplace update.
+
+1. In the old plugin, keep or revert any active preview, restore the original
+   desktop settings, and resolve any remaining conflicts before proceeding.
+   If the UI is unavailable, inspect the old helper with the recovery instructions
+   below (substitute the old ID in its checkout path).
+2. Disable the old plugin and remove its installation before installing this
+   release:
+
+   ```sh
+   omarchy plugin disable io.github.ef-code.desktop-modes
+   omarchy plugin remove io.github.ef-code.desktop-modes
+   ```
+
+3. Install the new version with the commands above. Update any keybindings or
+   bar customizations that refer to the old ID.
+
+The helper's config and state directories are unchanged. Existing custom
+profiles remain at `${XDG_CONFIG_HOME:-$HOME/.config}/omarchy-desktop-modes/profiles.json`.
+No migration or deletion of settings or local data is performed by this
+release. Do not enable both versions concurrently.
 
 ## Make a mode yours
 
@@ -64,9 +90,9 @@ apply it, `R` to return to Original, and `Escape` to close. You can also invoke
 the existing IPC from a Hyprland binding or launcher:
 
 ```sh
-omarchy-shell io.github.ef-code.desktop-modes applyProfile focus
-omarchy-shell io.github.ef-code.desktop-modes applyProfile presentation
-omarchy-shell io.github.ef-code.desktop-modes restore
+omarchy-shell io.github.ef-code.omarchy-desktop-modes applyProfile focus
+omarchy-shell io.github.ef-code.omarchy-desktop-modes applyProfile presentation
+omarchy-shell io.github.ef-code.omarchy-desktop-modes restore
 ```
 
 Right-clicking the bar icon opens the guarded Return to Original flow.
@@ -78,15 +104,15 @@ the plugin. Omarchy plugins have no uninstall hook, so removal cannot restore
 settings automatically.
 
 ```sh
-omarchy plugin remove io.github.ef-code.desktop-modes
+omarchy plugin remove io.github.ef-code.omarchy-desktop-modes
 ```
 
 If the panel is unavailable while the checkout still exists, inspect the state
 and run the helper with a fresh operation ID:
 
 ```sh
-~/.config/omarchy/plugins/io.github.ef-code.desktop-modes/scripts/desktop-modesctl status
-~/.config/omarchy/plugins/io.github.ef-code.desktop-modes/scripts/desktop-modesctl restore \
+~/.config/omarchy/plugins/io.github.ef-code.omarchy-desktop-modes/scripts/desktop-modesctl status
+~/.config/omarchy/plugins/io.github.ef-code.omarchy-desktop-modes/scripts/desktop-modesctl restore \
   --operation-id "$(uuidgen)"
 ```
 

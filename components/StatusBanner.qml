@@ -1,28 +1,29 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
   id: root
 
   property string message: ""
   property bool warning: false
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
 
   visible: message !== ""
-  implicitHeight: visible ? bannerText.implicitHeight + Style.space(18) : 0
-  radius: Style.cornerRadius
-  color: warning ? Qt.alpha(Color.urgent, 0.16) : Qt.alpha(Color.accent, 0.14)
+  implicitHeight: visible ? bannerText.implicitHeight + Commons.Style.space(18) : 0
+  radius: Commons.Style.cornerRadius
+  color: warning ? Qt.alpha(Commons.Color.urgent, 0.16) : Qt.alpha(Commons.Color.accent, 0.14)
   border.width: 1
-  border.color: warning ? Color.urgent : Color.accent
+  border.color: warning ? Commons.Color.urgent : Commons.Color.accent
 
   Text {
+    textFormat: Text.PlainText
     id: bannerText
     anchors.fill: parent
-    anchors.margins: Style.space(9)
+    anchors.margins: Commons.Style.space(9)
     text: root.message
     color: root.foreground
-    font.family: Style.font.family
-    font.pixelSize: Style.font.caption
+    font.family: Commons.Style.font.family
+    font.pixelSize: Commons.Style.font.caption
     wrapMode: Text.WordWrap
     verticalAlignment: Text.AlignVCenter
   }
